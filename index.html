@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cloud Computing in Small Business — Project</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body{font-family:Arial, sans-serif;margin:0;background:#f5f7fa;color:#222;}
+    header{position:fixed;top:0;left:0;right:0;background:#0ea5a4;color:#fff;
+           padding:14px 24px;display:flex;justify-content:space-between;align-items:center;
+           z-index:1000;}
+    header h1{margin:0;font-size:18px}
+    nav a{color:#fff;margin-left:16px;text-decoration:none;font-weight:bold}
+    nav a:hover{text-decoration:underline;}
+    section{padding:80px 20px 40px;max-width:1100px;margin:auto;}
+    h2{color:#0ea5a4}
+    .card{background:#fff;padding:16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);margin-bottom:20px;}
+    .kpi{background:#e6f9f9;padding:12px;border-radius:6px;margin-bottom:12px;}
+    #map{height:200px;border-radius:6px;}
+    table{width:100%;border-collapse:collapse;}
+    th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;}
+    th{background:#f0f0f0;}
+    footer{text-align:center;color:#666;font-size:14px;padding:20px;}
+    ul{line-height:1.7}
+    html{scroll-behavior:smooth;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cloud Computing in Small Business</h1>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#details">Details</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="card">
+      <h3>Project Overview</h3>
+      <p>This dashboard shows survey results about cloud adoption in small businesses.</p>
+      <div class="kpi"><strong>250</strong> Businesses surveyed</div>
+      <div class="kpi"><strong>68%</strong> Adoption rate</div>
+      <div class="kpi"><strong>$420</strong> Avg. monthly IT savings</div>
+    </div>
+
+    <div class="card">
+      <h3>Adoption by Industry</h3>
+      <canvas id="adoptionChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Industry Data</h3>
+      <table>
+        <tr><th>Industry</th><th>Adoption %</th><th>Top Benefit</th></tr>
+        <tr><td>Retail</td><td>82%</td><td>Scalability</td></tr>
+        <tr><td>Services</td><td>75%</td><td>Collaboration</td></tr>
+        <tr><td>Manufacturing</td><td>58%</td><td>Cost saving</td></tr>
+        <tr><td>Hospitality</td><td>62%</td><td>Booking systems</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Sample Locations</h3>
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <!-- Details Section -->
+  <section id="details">
+    <h2>Details</h2>
+
+    <div class="card">
+      <h3>Why Cloud Computing Matters</h3>
+      <p>Cloud computing provides small businesses with flexible, scalable, and cost-effective IT solutions without the need for heavy infrastructure investment.</p>
+    </div>
+
+    <div class="card">
+      <h3>Distribution of Benefits</h3>
+      <canvas id="benefitsPie"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Benefits</h3>
+      <ul>
+        <li>💰 Lower IT costs with pay-as-you-go services</li>
+        <li>⚡ Faster scalability for growing businesses</li>
+        <li>📂 Easy data backup and disaster recovery</li>
+        <li>🤝 Better collaboration through cloud apps</li>
+        <li>🔒 Improved security and compliance options</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Challenges</h3>
+      <ul>
+        <li>Vendor lock-in</li>
+        <li>Need for reliable internet</li>
+        <li>Cybersecurity risks if poorly managed</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Recommended Cloud Tools</h3>
+      <ul>
+        <li>📊 Google Workspace / Microsoft 365 (collaboration)</li>
+        <li>💳 QuickBooks Online (accounting)</li>
+        <li>☁️ AWS / Azure (infrastructure)</li>
+        <li>🛒 Shopify / WooCommerce (e-commerce)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Student Project — Cloud Computing in Small Business
+  </footer>
+
+  <script>
+    // Chart 1: Adoption by Industry (Bar)
+    new Chart(document.getElementById('adoptionChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Retail','Services','Manufacturing','Hospitality'],
+        datasets: [{
+          label:'Adoption %',
+          data:[82,75,58,62],
+          backgroundColor:'rgba(14,165,164,0.8)',
+          borderRadius:6
+        }]
+      },
+      options:{scales:{y:{beginAtZero:true,max:100}}}
+    });
+
+    // Chart 2: Benefits Distribution (Pie)
+    new Chart(document.getElementById('benefitsPie'), {
+      type: 'pie',
+      data: {
+        labels: ['Cost Saving','Collaboration','Scalability','Security','Backup'],
+        datasets: [{
+          data:[30,25,20,15,10],
+          backgroundColor:[
+            'rgba(14,165,164,0.8)',
+            'rgba(255,159,64,0.8)',
+            'rgba(75,192,192,0.8)',
+            'rgba(153,102,255,0.8)',
+            'rgba(255,99,132,0.8)'
+          ]
+        }]
+      }
+    });
+
+    // Leaflet map
+    const map = L.map('map').setView([20.5937,78.9629], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+    L.marker([28.61,77.20]).addTo(map).bindPopup('Retail Hub - High SaaS Use');
+    L.marker([19.07,72.87]).addTo(map).bindPopup('Service Center - Collaboration Tools');
+  </script>
+</body>
+</html>
